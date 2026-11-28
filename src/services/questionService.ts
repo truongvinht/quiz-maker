@@ -15,7 +15,7 @@ const questionFiles = import.meta.glob<Question[]>(
 /**
  * Load a topic's question bank in file order (unshuffled)
  */
-async function loadQuestionBank(fileName: string): Promise<Question[]> {
+export async function loadQuestionBank(fileName: string): Promise<Question[]> {
   const name = fileName.endsWith('.json') ? fileName : `${fileName}.json`;
   const loader =
     questionFiles[`../data/${name}`] ?? questionFiles[`../data/private/${name}`];

@@ -5,7 +5,7 @@ import TopicSelection from './components/TopicSelection';
 import QuizConfiguration from './components/QuizConfiguration';
 import HomeTitle from './components/HomeTitle';
 import QuestionNavigator from './components/QuestionNavigator';
-import { loadRandomizedQuiz, loadSequentialQuiz } from './services/questionService';
+import { loadRandomizedQuiz, loadSequentialQuiz, loadQuestionBank } from './services/questionService';
 import { quizTopics } from './data/topics';
 import { useTimer } from './hooks/useTimer';
 import { buildQuizResult } from './lib/quizResult';
@@ -21,6 +21,8 @@ import {
   findDuplicateIds,
   type SequentialProgress,
 } from './lib/sequentialProgress';
+import { nextVersionFileName, selectRetryQuestions, retryQuizJson } from './lib/retryQuiz';
+import { downloadTextFile } from './lib/download';
 import { loadFlags, toggleSavedFlag, resetFlags } from './lib/sequentialFlags';
 import { useKeyboardShortcut } from './lib/keyboardShortcuts';
 import {
@@ -347,6 +349,7 @@ function App() {
   };
 
   const counts = progressCounts(questions, sequentialProgress);
+  const retryCount = isSequential ? selectRetryQuestions(questions, sequentialProgress, flaggedIds).length : 0;
   const allSequentialAnswered = isSequential && counts.answered === totalQuestions;
 
   const handleSequentialNext = () => {
@@ -376,6 +379,19 @@ function App() {
       setSequentialProgress({});
       setCompletedOnQuestionId(null);
       setResetGeneration((g) => g + 1);
+    }
+  };
+
+  const handleCreateRetryQuiz = async () => {
+    if (!selectedTopic) return;
+    try {
+      const bank = await loadQuestionBank(selectedTopic.fileName);
+      const picked = selectRetryQuestions(bank, sequentialProgress, flaggedIds);
+      if (picked.length === 0) return;
+      downloadTextFile(nextVersionFileName(selectedTopic.fileName), retryQuizJson(picked));
+    } catch (error) {
+      console.error('Could not create the retry quiz', error);
+      window.alert('Could not create the retry quiz.');
     }
   };
 
@@ -628,6 +644,15 @@ function App() {
                     onClick={handleSequentialReset}
                   >
                     Reset progress
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full shrink-0"
+                    disabled={retryCount === 0}
+                    onClick={handleCreateRetryQuiz}
+                  >
+                    Create retry quiz ({retryCount})
                   </Button>
                 </>
               }
