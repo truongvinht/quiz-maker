@@ -62,7 +62,7 @@ function isStoredSelection(v: unknown): v is StoredSelection {
   return false;
 }
 
-function isSavedAnswer(v: unknown): v is SavedAnswer {
+export function isSavedAnswer(v: unknown): v is SavedAnswer {
   return (
     isRecord(v) &&
     typeof v.isCorrect === 'boolean' &&
