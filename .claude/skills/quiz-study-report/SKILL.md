@@ -25,8 +25,8 @@ node --no-warnings --experimental-strip-types .claude/skills/quiz-study-report/s
 ```
 
 - Exit 1: show the one-line message and stop.
-- Output JSON: `{ topic, bankFile, counts: {wrong, flagged}, warnings, items }`. Items come in bank order; each has `status` (`wrong`, `flagged-correct`, `flagged-unanswered`), `question`, `yourAnswer`, `correctAnswer`, `parts` (ordering/matching: per step or pair with `isRight`), `explanation`, `markers` (`unverified`, `old`, `keyMismatch`).
-- Show `warnings` before anything else.
+- Output JSON: `{ topic, bankFile, counts: {wrong, flagged}, warnings, items }`. Items come in bank order; each has `status` (`wrong`, `flagged-correct`, `flagged-unanswered`), `question`, `yourAnswer`, `correctAnswer`, `parts`, `explanation`, `markers` (`unverified`, `old`, `keyMismatch`). `question` has `text`, `options`, `steps`, `scenarios`, `matchingOptions`.
+- Standard questions: `yourAnswer: null` means unanswered. Ordering/matching: top-level `yourAnswer` is always null and `correctAnswer` is empty; use `parts[]` (`prompt`, `yourAnswer`, `correctAnswer`, `isRight`), where `parts[].yourAnswer: null` means no answer for that step or pair.
 - No `items`: say there is nothing to review and stop.
 
 ## 3. Search
@@ -37,7 +37,7 @@ For each item you show, search the web. Queries contain **only** service names, 
 
 Write in the bank's language. Sort items: `wrong` first, then flagged, each group in bank order.
 
-**Header:** topic, counts (wrong / flagged), warnings, and a **⚠️ Check these** list of entries where a source disagrees with the key, `markers.unverified`, `markers.old`, or `markers.keyMismatch`.
+**Header:** topic, counts (wrong / flagged), `warnings` (shown only here, once), and a **⚠️ Check these** list of entries where a source disagrees with the key, `markers.unverified`, `markers.old`, or `markers.keyMismatch`.
 
 **Each entry:**
 
@@ -47,6 +47,11 @@ Write in the bank's language. Sort items: `wrong` first, then flagged, each grou
 - **Why the correct answer is right:** from `explanation` plus the sources
 - **Remember:** one line
 - **Sources:** links
+
+**Overrides:**
+
+- `markers.keyMismatch`: skip "Why your pick is wrong". Add: "The answer key changed since you answered: the stored verdict was <correct|wrong>, the current key gives <correct|wrong>." Explain only the current keyed answer.
+- `markers.unverified` or `markers.old`: replace both "Why…" sections with **What the concepts mean** (neutrally explain each option the owner picked and each keyed option, no verdict) and the line **Keyed answer — not confirmed**. Remember and Sources stay. This also governs the explanation of a `keyMismatch` entry.
 
 ## 5. Rules
 

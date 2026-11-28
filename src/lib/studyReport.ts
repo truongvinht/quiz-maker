@@ -65,6 +65,10 @@ export function parseProgressPaste(raw: string): {
   const progress: SequentialProgress = {};
   const warnings: string[] = [];
   for (const [id, entry] of Object.entries(value)) {
+    if (id === '__proto__') {
+      warnings.push(`Ignored progress entry "${id}": reserved key.`);
+      continue;
+    }
     if (isSavedAnswer(entry)) progress[id] = entry;
     else warnings.push(`Ignored progress entry "${id}": not a valid saved answer.`);
   }

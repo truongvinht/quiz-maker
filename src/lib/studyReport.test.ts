@@ -118,6 +118,15 @@ describe('parseProgressPaste', () => {
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toContain('bad7');
   });
+
+  it('skips a __proto__ key with a warning instead of replacing the prototype', () => {
+    const raw = `{"__proto__": ${JSON.stringify(obj['1'])}, "1": ${JSON.stringify(obj['1'])}}`;
+    const { progress, warnings } = parseProgressPaste(raw);
+    expect(Object.getPrototypeOf(progress)).toBe(Object.prototype);
+    expect(Object.keys(progress)).toEqual(['1']);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('__proto__');
+  });
 });
 
 describe('parseFlagsPaste', () => {
@@ -250,6 +259,12 @@ describe('buildStudyReport', () => {
     );
     expect(r.items.find((i) => i.id === '1')?.markers.keyMismatch).toBe(true);
     expect(r.items.find((i) => i.id === '3')?.markers.keyMismatch).toBe(true);
+  });
+
+  it('flags keyMismatch when stored wrong but the selection now matches the key', () => {
+    const r = buildStudyReport(bank, { '1': opts(false, 'b') }, new Set());
+    expect(r.items[0].status).toBe('wrong');
+    expect(r.items[0].markers.keyMismatch).toBe(true);
   });
 
   it('shows unknown option ids and flags a mismatch when stored correct', () => {
