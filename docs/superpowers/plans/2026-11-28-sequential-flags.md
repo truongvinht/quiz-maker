@@ -48,7 +48,7 @@
   - `resetFlags(topicId: string, storage?: ProgressStorage | null): void`
   - (`storage` defaults to `defaultStorage()` in all three.)
 
-- [ ] **Step 1: Write the failing tests** (reuse the `memoryStorage` / `throwingStorage` helpers pattern from `sequentialProgress.test.ts`)
+- [x] **Step 1: Write the failing tests** (reuse the `memoryStorage` / `throwingStorage` helpers pattern from `sequentialProgress.test.ts`)
   - `flagsKey('t1')` → `'quiz-maker:sequential-flags:t1'`.
   - `loadFlags` with nothing stored → empty set; with `'["q1","q2"]'` → `{q1,q2}`.
   - `loadFlags` with `'not json'`, `'{"q1":true}'`, `'null'` → empty set; with `'["q1",3,null]'` → `{q1}`.
@@ -58,16 +58,16 @@
   - `toggleSavedFlag` with `throwingStorage` returns `{q1}` without throwing.
   - `resetFlags('t1', s)` removes the key and leaves `quiz-maker:sequential:t1` untouched.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
   Run: `npx vitest run src/lib/sequentialFlags.test.ts` — Expected: FAIL (module not found).
 
-- [ ] **Step 3: Implement the four functions in `src/lib/sequentialFlags.ts`**
+- [x] **Step 3: Implement the four functions in `src/lib/sequentialFlags.ts`**
   try/catch around every storage access, like `sequentialProgress.ts`; writes are best effort. `toggleSavedFlag` may reuse `toggleFlag` from `examState.ts`.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
   Run: `npm test` — Expected: all PASS.
 
-- [ ] **Step 5: Lint and commit**
+- [x] **Step 5: Lint and commit**
   `npm run lint -- --max-warnings=0` clean, then commit via `git-smart-commit` (e.g. `feat: Add saved flag storage for sequential mode`).
 
 ### Task 2: Wire flags into Sequential Mode
@@ -78,16 +78,16 @@
 **Interfaces:**
 - Consumes: `loadFlags`, `toggleSavedFlag`, `resetFlags` from Task 1; existing `flaggedIds` / `setFlaggedIds`, `toggleFlag`.
 
-- [ ] **Step 1: Load flags at Sequential start** — in the sequential `.then`, `setFlaggedIds(loadFlags(selectedTopic.id))` next to `setSequentialProgress(progress)`.
+- [x] **Step 1: Load flags at Sequential start** — in the sequential `.then`, `setFlaggedIds(loadFlags(selectedTopic.id))` next to `setSequentialProgress(progress)`.
 
-- [ ] **Step 2: Toggle in both modes** — `handleToggleFlag`: return if no current question or mode is neither Exam nor Sequential; in Sequential `setFlaggedIds(toggleSavedFlag(selectedTopic.id, currentQuestion.id))`; in Exam keep `toggleFlag` as today. Update the shortcut comment to "F flag in Exam and Sequential Mode".
+- [x] **Step 2: Toggle in both modes** — `handleToggleFlag`: return if no current question or mode is neither Exam nor Sequential; in Sequential `setFlaggedIds(toggleSavedFlag(selectedTopic.id, currentQuestion.id))`; in Exam keep `toggleFlag` as today. Update the shortcut comment to "F flag in Exam and Sequential Mode".
 
-- [ ] **Step 3: Show the header Flag button** when `isExam || isSequential` (same markup, same classes).
+- [x] **Step 3: Show the header Flag button** when `isExam || isSequential` (same markup, same classes).
 
-- [ ] **Step 4: Grid** — sequential `getSquare` adds `flagged: flaggedIds.has(q.id)` and the `, flagged` label suffix; summary gets ` · ${flaggedCount} ⚑`; compute `flaggedCount` for `isExam || isSequential` over `questions` (not the set size).
+- [x] **Step 4: Grid** — sequential `getSquare` adds `flagged: flaggedIds.has(q.id)` and the `, flagged` label suffix; summary gets ` · ${flaggedCount} ⚑`; compute `flaggedCount` for `isExam || isSequential` over `questions` (not the set size).
 
-- [ ] **Step 5: Reset** — use the confirm text from Global Constraints; on OK also call `resetFlags(selectedTopic.id)` and `setFlaggedIds(new Set())`.
+- [x] **Step 5: Reset** — use the confirm text from Global Constraints; on OK also call `resetFlags(selectedTopic.id)` and `setFlaggedIds(new Set())`.
 
 - [ ] **Step 6: Verify** — `npm test`, `npm run build` and `npm run lint -- --max-warnings=0` all clean. Then in `npm run dev`: flag answered (green/red) and unanswered squares in Sequential, reload → flags still there; F toggles; Reset clears answers and flags; switch to another topic → no flags; Exam on same topic starts unflagged; Training shows no Flag button and F does nothing.
 
-- [ ] **Step 7: Commit** via `git-smart-commit` (e.g. `feat: Add persistent flags to sequential mode`).
+- [x] **Step 7: Commit** via `git-smart-commit` (e.g. `feat: Add persistent flags to sequential mode`).
