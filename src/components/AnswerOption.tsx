@@ -7,7 +7,7 @@ interface AnswerOptionProps {
   isMultipleChoice: boolean;
   disabled: boolean;
   onSelect: (optionId: string) => void;
-  /** Exam mode: option is struck out (visual aid only). */
+  /** Exam and Sequential mode: option is struck out (visual aid only). */
   struck?: boolean;
   onToggleStrike?: (optionId: string) => void;
 }

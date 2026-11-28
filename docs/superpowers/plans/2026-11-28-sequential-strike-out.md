@@ -41,12 +41,12 @@
 - Consumes: `withoutSelectedStrikes(struck, questionId, selectedIds): Map<string, Set<string>>` and `toggleStrike` from `src/lib/examState.ts` (tested, unchanged).
 - Produces: new optional `QuestionCard` prop `onUnstrike?: (optionIds: string[]) => void`.
 
-- [ ] **Step 1: QuestionCard** — strike props shown when `mode` is `'exam'` or `'sequential'` (replace the `isExam` gate at the `AnswerOption` call with that). Add `onUnstrike` prop; in `handleOptionSelect`, after the existing early return, when `mode === 'sequential'` and `struckOptionIds?.has(optionId)`, call `onUnstrike?.([optionId])`. Update the prop doc comments ("Exam and Sequential mode").
+- [x] **Step 1: QuestionCard** — strike props shown when `mode` is `'exam'` or `'sequential'` (replace the `isExam` gate at the `AnswerOption` call with that). Add `onUnstrike` prop; in `handleOptionSelect`, after the existing early return, when `mode === 'sequential'` and `struckOptionIds?.has(optionId)`, call `onUnstrike?.([optionId])`. Update the prop doc comments ("Exam and Sequential mode").
 
-- [ ] **Step 2: App** — pass `struckOptionIds={isExam || isSequential ? struckOptions.get(currentQuestion.id) : undefined}`, `onToggleStrike={isExam || isSequential ? handleToggleStrike : undefined}`, and `onUnstrike={isSequential ? handleUnstrike : undefined}` where `handleUnstrike(ids: string[])` does `setStruckOptions((prev) => withoutSelectedStrikes(prev, currentQuestion.id, ids))`. Update the comment above `struckOptions` state to cover Sequential.
+- [x] **Step 2: App** — pass `struckOptionIds={isExam || isSequential ? struckOptions.get(currentQuestion.id) : undefined}`, `onToggleStrike={isExam || isSequential ? handleToggleStrike : undefined}`, and `onUnstrike={isSequential ? handleUnstrike : undefined}` where `handleUnstrike(ids: string[])` does `setStruckOptions((prev) => withoutSelectedStrikes(prev, currentQuestion.id, ids))`. Update the comment above `struckOptions` state to cover Sequential.
 
-- [ ] **Step 3: Reset** — in `handleSequentialReset`, on OK also `setStruckOptions(new Map())`.
+- [x] **Step 3: Reset** — in `handleSequentialReset`, on OK also `setStruckOptions(new Map())`.
 
 - [ ] **Step 4: Verify** — `npm test`, `npm run build`, `npm run lint -- --max-warnings=0` all clean. Then in `npm run dev`, Sequential Mode: strike an option (crossed out, not selected); select it by click → unstruck, deselect (multi-choice) → stays unstruck; same with a number key; submit → strikes still shown, toggles disabled; Reset → no strikes; leave and re-enter → no strikes; matching/ordering show no toggle; Exam strike behaviour as before; Training shows no toggle.
 
-- [ ] **Step 5: Commit** via `git-smart-commit` (e.g. `feat: Add strike-out to sequential mode`).
+- [x] **Step 5: Commit** via `git-smart-commit` (e.g. `feat: Add strike-out to sequential mode`).
