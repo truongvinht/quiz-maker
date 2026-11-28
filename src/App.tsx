@@ -21,6 +21,7 @@ import {
   findDuplicateIds,
   type SequentialProgress,
 } from './lib/sequentialProgress';
+import { loadFlags, toggleSavedFlag, resetFlags } from './lib/sequentialFlags';
 import { useKeyboardShortcut } from './lib/keyboardShortcuts';
 import {
   withSavedSelection,
@@ -127,6 +128,7 @@ function App() {
             const progress = loadProgress(selectedTopic.id);
             const firstUnanswered = loadedQuestions.findIndex((q) => !isAnswered(progress, q.id));
             setSequentialProgress(progress);
+            setFlaggedIds(loadFlags(selectedTopic.id));
             setCurrentQuestionIndex(firstUnanswered === -1 ? 0 : firstUnanswered);
             setQuestions(loadedQuestions);
             setQuizStarted(true);
@@ -276,8 +278,13 @@ function App() {
   };
 
   const handleToggleFlag = () => {
-    if (!isExam || !currentQuestion) return;
-    setFlaggedIds((prev) => toggleFlag(prev, currentQuestion.id));
+    if (!currentQuestion || (!isExam && !isSequential)) return;
+    if (isSequential) {
+      if (!selectedTopic) return;
+      setFlaggedIds(toggleSavedFlag(selectedTopic.id, currentQuestion.id));
+    } else {
+      setFlaggedIds((prev) => toggleFlag(prev, currentQuestion.id));
+    }
   };
 
   const handleToggleStrike = (optionId: string) => {
@@ -291,7 +298,7 @@ function App() {
     saveNavigatorMinimized(next);
   };
 
-  // A/D navigation in all modes, F flag in Exam Mode; option keys are handled by QuestionCard.
+  // A/D navigation in all modes, F flag in Exam and Sequential Mode; option keys are handled by QuestionCard.
   // Must stay above every early return (hooks rule).
   useKeyboardShortcut((action) => {
     if (action.type === 'prev') {
@@ -356,8 +363,10 @@ function App() {
 
   const handleSequentialReset = () => {
     if (!selectedTopic) return;
-    if (window.confirm(`Reset all saved progress for "${selectedTopic.name}"? This cannot be undone.`)) {
+    if (window.confirm(`Reset all saved progress and flags for "${selectedTopic.name}"? This cannot be undone.`)) {
       resetProgress(selectedTopic.id);
+      resetFlags(selectedTopic.id);
+      setFlaggedIds(new Set());
       setSequentialProgress({});
       setCompletedOnQuestionId(null);
       setResetGeneration((g) => g + 1);
@@ -494,7 +503,7 @@ function App() {
       ? !isSelectionEmpty(liveExamState.selection)
       : !isSelectionEmpty(selectedAnswers.get(questionId));
   const examAnsweredCount = isExam ? questions.filter((q) => isExamAnswered(q.id)).length : 0;
-  const flaggedCount = isExam ? questions.filter((q) => flaggedIds.has(q.id)).length : 0;
+  const flaggedCount = isExam || isSequential ? questions.filter((q) => flaggedIds.has(q.id)).length : 0;
   const hasNavigator = isSequential || isExam;
 
   return (
@@ -525,7 +534,7 @@ function App() {
           )}
         </div>
         <div className="flex justify-self-end gap-2 sm:gap-3">
-          {isExam && (
+          {(isExam || isSequential) && (
             <Button
               variant="outline"
               onClick={handleToggleFlag}
@@ -590,9 +599,14 @@ function App() {
               currentIndex={currentQuestionIndex}
               getSquare={(q, index) => {
                 const status = squareStatus(sequentialProgress, q.id);
-                return { tone: status, label: `Question ${index + 1}, ${status}` };
+                const flagged = flaggedIds.has(q.id);
+                return {
+                  tone: status,
+                  flagged,
+                  label: `Question ${index + 1}, ${status}${flagged ? ', flagged' : ''}`,
+                };
               }}
-              summary={`${counts.answered} / ${counts.total} answered · ${counts.correct} ✓ · ${counts.wrong} ✗`}
+              summary={`${counts.answered} / ${counts.total} answered · ${counts.correct} ✓ · ${counts.wrong} ✗ · ${flaggedCount} ⚑`}
               actions={
                 <>
                   {counts.total > 0 && counts.answered === counts.total && (
