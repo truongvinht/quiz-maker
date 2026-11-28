@@ -11,7 +11,7 @@ quiz carries the original's name with the version bumped (e.g. "CPSA-F v2", then
 
 ## Goals / non-goals / anti-goals
 
-- Goals: a **Create retry quiz** button in the Sequential grid panel, below **Reset progress**, that
+- Goals: a **Create retry quiz** button in the Sequential grid panel, next to **Reset progress**, that
   downloads a question-bank JSON file of the wrong + flagged questions, with a version-bumped file name.
 - Non-goals (owner): writing files into the project, a `topics.json` entry or snippet, auto-discovering
   new files, storing the quiz in the browser. The owner copies the file into `src/data/private/` and
@@ -29,9 +29,13 @@ Clipboard copy was rejected: the owner would still have to create the file by ha
 
 ## Design
 
-- **Button:** in the Sequential `QuestionNavigator` actions, after Reset progress, label
-  `Create retry quiz (N)` where N is the number of questions that will be included. *My call:*
-  disabled when N = 0; available at any time, not only after the run is complete.
+- **Button:** in the Sequential `QuestionNavigator` actions, an icon-only 🔁 outline button on the
+  same row as Reset progress, to its right (Reset takes the remaining width). Tooltip and
+  `aria-label`: `Create retry quiz from N wrong or flagged question(s)`, or
+  `Create retry quiz: nothing wrong or flagged` when N = 0, where N is the number of questions that
+  will be included. *Owner, 2026-11-28:* changed from a full-width `Create retry quiz (N)` button
+  below Reset because it drew too much attention. *My call:* disabled when N = 0; available at any
+  time, not only after the run is complete.
 - **Selection:** a question is included if its saved progress entry has `isCorrect === false` **or**
   it is flagged (answered correctly or not answered at all). Only ids present in the current bank count.
   Each question at most once, in the original bank's file order.

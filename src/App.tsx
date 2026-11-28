@@ -350,6 +350,10 @@ function App() {
 
   const counts = progressCounts(questions, sequentialProgress);
   const retryCount = isSequential ? selectRetryQuestions(questions, sequentialProgress, flaggedIds).length : 0;
+  const retryQuizLabel =
+    retryCount === 0
+      ? 'Create retry quiz: nothing wrong or flagged'
+      : `Create retry quiz from ${retryCount} wrong or flagged question${retryCount === 1 ? '' : 's'}`;
   const allSequentialAnswered = isSequential && counts.answered === totalQuestions;
 
   const handleSequentialNext = () => {
@@ -637,23 +641,28 @@ function App() {
                       View results
                     </Button>
                   )}
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full shrink-0 border-incorrect text-incorrect-foreground hover:bg-incorrect-light hover:text-incorrect-foreground"
-                    onClick={handleSequentialReset}
-                  >
-                    Reset progress
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full shrink-0"
-                    disabled={retryCount === 0}
-                    onClick={handleCreateRetryQuiz}
-                  >
-                    Create retry quiz ({retryCount})
-                  </Button>
+                  <div className="flex shrink-0 gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="flex-1 border-incorrect text-incorrect-foreground hover:bg-incorrect-light hover:text-incorrect-foreground"
+                      onClick={handleSequentialReset}
+                    >
+                      Reset progress
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      className="shrink-0"
+                      disabled={retryCount === 0}
+                      onClick={handleCreateRetryQuiz}
+                      title={retryQuizLabel}
+                      aria-label={retryQuizLabel}
+                    >
+                      <span aria-hidden="true">🔁</span>
+                    </Button>
+                  </div>
                 </>
               }
               onJump={setCurrentQuestionIndex}
