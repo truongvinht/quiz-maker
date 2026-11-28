@@ -136,6 +136,9 @@ The pure logic goes in a testable module with Vitest tests on made-up fixtures, 
   - **Remember:** one short line
   - **Sources:** links used
   - Flagged questions the owner got right: no "why wrong". The focus is on confirming the reasoning.
+    For standard questions, a **Why the other options don't fit** part gives one line per option
+    outside the correct answer, saying what rules it out (owner's decision, 2026-11-28). For
+    unverified / `[OLD]` entries this becomes a neutral explanation of every option.
     Flagged but unanswered: explain the correct answer.
 - **Long reports:** with more than about 10 entries, the skill shows them in batches of 10 and asks
   before continuing. This keeps the terminal readable and lets the owner stop early. *(My call.)*

@@ -45,13 +45,14 @@ Write in the bank's language. Sort items: `wrong` first, then flagged, each grou
 - **Your answer** vs. **Correct answer**; for ordering/matching name every wrong step or pair explicitly, and mark unanswered ones
 - **Why your pick is wrong:** the trap in each option the owner chose. Omit for `flagged-correct`; for `flagged-unanswered` just explain the correct answer.
 - **Why the correct answer is right:** from `explanation` plus the sources
+- **Why the other options don't fit:** only for `flagged-correct` standard questions: one line per option that is not in the correct answer, saying what rules it out. Skip for ordering and matching.
 - **Remember:** one line
 - **Sources:** links
 
 **Overrides:**
 
-- `markers.keyMismatch`: skip "Why your pick is wrong". Add: "The answer key changed since you answered: the stored verdict was <correct|wrong>, the current key gives <correct|wrong>." Explain only the current keyed answer.
-- `markers.unverified` or `markers.old`: replace both "Why…" sections with **What the concepts mean** (neutrally explain each option the owner picked and each keyed option, no verdict) and the line **Keyed answer — not confirmed**. Remember and Sources stay. This also governs the explanation of a `keyMismatch` entry.
+- `markers.keyMismatch`: skip "Why your pick is wrong" and "Why the other options don't fit". Add: "The answer key changed since you answered: the stored verdict was <correct|wrong>, the current key gives <correct|wrong>." Explain only the current keyed answer.
+- `markers.unverified` or `markers.old`: replace all "Why…" sections with **What the concepts mean** (neutrally explain each option the owner picked and each keyed option, no verdict; for `flagged-correct` standard questions explain every option) and the line **Keyed answer — not confirmed**. Remember and Sources stay. This also governs the explanation of a `keyMismatch` entry.
 
 ## 5. Rules
 
