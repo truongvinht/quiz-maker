@@ -22,9 +22,12 @@ interface QuestionCardProps {
   lockedSelection?: string[] | Map<number, string>;
   /** Exam mode: reports the live selection (any question type) so the parent can save it when moving on. */
   onSelectionChange?: (selection: ExamSelection) => void;
-  /** Exam mode: option ids struck out on this question (standard questions only). */
+  /** Exam and Sequential mode: option ids struck out on this question (standard questions only). */
   struckOptionIds?: ReadonlySet<string>;
+  /** Exam and Sequential mode: toggles the strike on one option. */
   onToggleStrike?: (optionId: string) => void;
+  /** Sequential mode: called with option ids whose strike should be removed because the user selected them. */
+  onUnstrike?: (optionIds: string[]) => void;
 }
 
 export default function QuestionCard({
@@ -37,7 +40,8 @@ export default function QuestionCard({
   lockedSelection,
   onSelectionChange,
   struckOptionIds,
-  onToggleStrike
+  onToggleStrike,
+  onUnstrike
 }: QuestionCardProps) {
   const checksImmediately = mode !== 'exam';
   const isLocked = lockedSelection !== undefined;
@@ -63,6 +67,7 @@ export default function QuestionCard({
   const isMatchingQuestion = question.questionType === 'matching';
   const isMapQuestion = isOrderingQuestion || isMatchingQuestion;
   const isExam = mode === 'exam';
+  const hasStrikes = isExam || mode === 'sequential';
   // Locked selection (sequential) keeps priority over an exam-restored one
   const mapInitialAnswers =
     lockedSelection instanceof Map
@@ -104,6 +109,10 @@ export default function QuestionCard({
 
   const handleOptionSelect = (optionId: string) => {
     if (submitted || isOrderingQuestion || isMatchingQuestion) return;
+
+    if (mode === 'sequential' && struckOptionIds?.has(optionId)) {
+      onUnstrike?.([optionId]);
+    }
 
     if (question.isMultipleChoice) {
       // Multiple choice: toggle selection
@@ -324,8 +333,8 @@ export default function QuestionCard({
                     isMultipleChoice={question.isMultipleChoice}
                     disabled={submitted}
                     onSelect={handleOptionSelect}
-                    struck={isExam && (struckOptionIds?.has(option.id) ?? false)}
-                    onToggleStrike={isExam ? onToggleStrike : undefined}
+                    struck={hasStrikes && (struckOptionIds?.has(option.id) ?? false)}
+                    onToggleStrike={hasStrikes ? onToggleStrike : undefined}
                   />
                 );
               })}

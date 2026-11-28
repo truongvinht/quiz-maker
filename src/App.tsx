@@ -69,7 +69,7 @@ function App() {
   // The question whose answer completed the bank; its card offers "View Results"
   const [completedOnQuestionId, setCompletedOnQuestionId] = useState<string | null>(null);
 
-  // Exam mode: flags and strike-outs live for one attempt; the grid minimise choice is remembered
+  // Exam and Sequential mode: strike-outs live in memory only; Exam flags also live for one attempt; the grid minimise choice is remembered
   const [flaggedIds, setFlaggedIds] = useState<Set<string>>(() => new Set());
   const [struckOptions, setStruckOptions] = useState<Map<string, Set<string>>>(() => new Map());
   const [navigatorMinimized, setNavigatorMinimized] = useState(() => loadNavigatorMinimized());
@@ -292,6 +292,11 @@ function App() {
     setStruckOptions((prev) => toggleStrike(prev, questionId, optionId));
   };
 
+  const handleUnstrike = (optionIds: string[]) => {
+    const questionId = currentQuestion.id;
+    setStruckOptions((prev) => withoutSelectedStrikes(prev, questionId, optionIds));
+  };
+
   const handleToggleNavigatorMinimized = () => {
     const next = !navigatorMinimized;
     setNavigatorMinimized(next);
@@ -367,6 +372,7 @@ function App() {
       resetProgress(selectedTopic.id);
       resetFlags(selectedTopic.id);
       setFlaggedIds(new Set());
+      setStruckOptions(new Map());
       setSequentialProgress({});
       setCompletedOnQuestionId(null);
       setResetGeneration((g) => g + 1);
@@ -588,8 +594,9 @@ function App() {
               ? fromStoredSelection(sequentialProgress[currentQuestion.id].selection)
               : undefined
           }
-          struckOptionIds={isExam ? struckOptions.get(currentQuestion.id) : undefined}
-          onToggleStrike={isExam ? handleToggleStrike : undefined}
+          struckOptionIds={isExam || isSequential ? struckOptions.get(currentQuestion.id) : undefined}
+          onToggleStrike={isExam || isSequential ? handleToggleStrike : undefined}
+          onUnstrike={isSequential ? handleUnstrike : undefined}
         />
         </div>
         {isSequential && (
