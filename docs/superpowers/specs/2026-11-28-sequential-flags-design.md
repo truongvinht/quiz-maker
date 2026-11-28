@@ -63,3 +63,5 @@ its anti-goal "Sequential Mode's grid looking or behaving differently", for flag
 - Whether Sequential flags share `flaggedIds` state with Exam (loaded from storage in Sequential) or
   use their own state.
 - Where the flag-storage helpers live (e.g. next to `sequentialProgress.ts`) and their tests.
+
+Status: done
