@@ -42,9 +42,11 @@ function readPrivateTopics(): { id: string; fileName: string }[] {
   const file = `${root}src/data/private/topics.json`;
   if (!existsSync(file)) return [];
   try {
-    return JSON.parse(readFileSync(file, 'utf8')) as { id: string; fileName: string }[];
+    const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
+    if (!Array.isArray(parsed)) throw new Error('not an array');
+    return parsed as { id: string; fileName: string }[];
   } catch {
-    throw new StudyReportError('Could not read src/data/private/topics.json.');
+    throw new StudyReportError('Could not read src/data/private/topics.json as a JSON array.');
   }
 }
 
@@ -54,9 +56,14 @@ function resolveBankFile(topic: string): string {
   if (privateFile) return privateFile;
   const publicFile = `src/data/${topic}.json`;
   if (/^[\w-]+$/.test(topic) && existsSync(`${root}${publicFile}`)) return publicFile;
-  const publicIds = readdirSync(`${root}src/data`)
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => f.slice(0, -'.json'.length));
+  let publicIds: string[];
+  try {
+    publicIds = readdirSync(`${root}src/data`)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.slice(0, -'.json'.length));
+  } catch {
+    throw new StudyReportError('Could not list src/data.');
+  }
   const known = [...publicIds, ...privateTopics.map((t) => t.id)].join(', ');
   throw new StudyReportError(`Unknown topic "${topic}". Known topics: ${known}`);
 }
@@ -64,11 +71,14 @@ function resolveBankFile(topic: string): string {
 function main(): void {
   const args = parseArgs(process.argv.slice(2));
   const bankFile = resolveBankFile(args.topic);
-  let bank;
+  let bank: unknown;
   try {
     bank = JSON.parse(readFileSync(`${root}${bankFile}`, 'utf8'));
   } catch {
     throw new StudyReportError(`Could not read the question bank ${bankFile}.`);
+  }
+  if (!Array.isArray(bank)) {
+    throw new StudyReportError(`The question bank ${bankFile} must be a JSON array.`);
   }
   const { progress, warnings: progressWarnings } = parseProgressPaste(
     readText(args.progress, 'progress'),
@@ -84,9 +94,7 @@ function main(): void {
 try {
   main();
 } catch (error) {
-  if (error instanceof StudyReportError) {
-    console.error(error.message);
-    process.exit(1);
-  }
-  throw error;
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(message.split('\n')[0]);
+  process.exit(1);
 }
