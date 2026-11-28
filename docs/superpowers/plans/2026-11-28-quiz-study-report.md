@@ -77,7 +77,7 @@
   export function bankFileFor(topicId: string, privateTopics: readonly { id: string; fileName: string }[]): string | null; // "src/data/private/<fileName>" or null
   ```
 
-- [ ] **Step 1: Write the failing tests** in `src/lib/studyReport.test.ts` with a made-up bank (one standard single, one standard multi, one ordering with 2 steps, one matching with 2 scenarios, one with `[OLD]` text, one with `⚠️` mid-explanation). Tests:
+- [x] **Step 1: Write the failing tests** in `src/lib/studyReport.test.ts` with a made-up bank (one standard single, one standard multi, one ordering with 2 steps, one matching with 2 scenarios, one with `[OLD]` text, one with `⚠️` mid-explanation). Tests:
   - `parseProgressPaste` accepts plain JSON, JSON with surrounding whitespace/newlines, and a double-encoded JSON string (`JSON.stringify(JSON.stringify(obj))`) → same `progress`.
   - `parseProgressPaste('not json')` throws `StudyReportError` with message containing `progress`; `parseProgressPaste('["1"]')` throws with message containing `flags` (array looks like a flags paste).
   - `parseProgressPaste` with one valid and one invalid entry (`{ isCorrect: 'yes' }`) → valid entry kept, `warnings` has one line containing the invalid id.
@@ -92,17 +92,17 @@
   - Nothing wrong or flagged → `items: []`, counts `0/0`.
   - `bankFileFor('cpsaf', [{ id: 'cpsaf', fileName: 'cpsaf.json' }])` → `'src/data/private/cpsaf.json'`; unknown → `null`.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
   Run: `npx vitest run src/lib/studyReport.test.ts`
   Expected: FAIL (module not found).
 
-- [ ] **Step 3: Implement `src/lib/studyReport.ts`** with the interfaces above. Export `isSavedAnswer` from `sequentialProgress.ts`. Use `selectRetryQuestions` for selection/order. Recompute correctness: standard = same id set as `correctAnswers`; ordering/matching = every step/scenario answered with its `correctAnswer` (matched by key). `keyMismatch = answered && recomputed !== stored isCorrect`. Double-encoded paste: if the first `JSON.parse` yields a string, parse that string once more.
+- [x] **Step 3: Implement `src/lib/studyReport.ts`** with the interfaces above. Export `isSavedAnswer` from `sequentialProgress.ts`. Use `selectRetryQuestions` for selection/order. Recompute correctness: standard = same id set as `correctAnswers`; ordering/matching = every step/scenario answered with its `correctAnswer` (matched by key). `keyMismatch = answered && recomputed !== stored isCorrect`. Double-encoded paste: if the first `JSON.parse` yields a string, parse that string once more.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
   Run: `npx vitest run src/lib/studyReport.test.ts && npm test`
   Expected: all PASS (existing suites unchanged).
 
-- [ ] **Step 5: Lint and commit**
+- [x] **Step 5: Lint and commit**
   Run: `npm run lint -- --max-warnings=0` → exit 0, no output findings. Then commit `src/lib/studyReport.ts`, `src/lib/studyReport.test.ts`, `src/lib/sequentialProgress.ts` via `git-smart-commit`.
 
 ### Task 2: Collect CLI
@@ -116,16 +116,16 @@
   `node --experimental-strip-types .claude/skills/quiz-study-report/scripts/collect.ts --topic <id> --progress <file> [--flags <file>]`
   run from the repo root. Success: exit 0, stdout = `JSON.stringify({ topic, bankFile, ...StudyReportData }, null, 2)`. Failure (`StudyReportError`, unknown topic, missing file, bad args): exit 1, one-line message on stderr, nothing on stdout.
 
-- [ ] **Step 1: Implement `collect.ts`.** Repo root = four levels above the script (`new URL('../../../../', import.meta.url)`). Bank: `bankFileFor` against `src/data/private/topics.json` (absent file → `[]`), else `src/data/<topicId>.json` if it exists (public topics), else error `Unknown topic "<id>"` listing known ids. Never write any file.
+- [x] **Step 1: Implement `collect.ts`.** Repo root = four levels above the script (`new URL('../../../../', import.meta.url)`). Bank: `bankFileFor` against `src/data/private/topics.json` (absent file → `[]`), else `src/data/<topicId>.json` if it exists (public topics), else error `Unknown topic "<id>"` listing known ids. Never write any file.
 
-- [ ] **Step 2: Smoke test with the public bank.** In the session scratchpad write `progress.json` = `{"1":{"selection":{"kind":"options","ids":["b"]},"isCorrect":false,"answeredAt":"2026-11-28T10:00:00Z"},"4":{"selection":{"kind":"entries","entries":[[1,"x"]]},"isCorrect":false,"answeredAt":"2026-11-28T10:01:00Z"}}` and `flags.json` = `["2"]`.
+- [x] **Step 2: Smoke test with the public bank.** In the session scratchpad write `progress.json` = `{"1":{"selection":{"kind":"options","ids":["b"]},"isCorrect":false,"answeredAt":"2026-11-28T10:00:00Z"},"4":{"selection":{"kind":"entries","entries":[[1,"x"]]},"isCorrect":false,"answeredAt":"2026-11-28T10:01:00Z"}}` and `flags.json` = `["2"]`.
   Run: `node --experimental-strip-types .claude/skills/quiz-study-report/scripts/collect.ts --topic aws-basics --progress <scratch>/progress.json --flags <scratch>/flags.json`
   Expected: exit 0; JSON with `counts: {"wrong":2,"flagged":1}`, items `1`, `2`, `4` in that order, item `2` status `flagged-unanswered`, item `4` with `parts`.
 
-- [ ] **Step 3: Smoke test failures.**
+- [x] **Step 3: Smoke test failures.**
   Run with `--topic nope` → exit 1, stderr contains `Unknown topic`. Run with a progress file containing `oops` → exit 1, stderr mentions `progress`. Confirm `git status --short` shows no new files outside the skill folder.
 
-- [ ] **Step 4: Lint and commit**
+- [x] **Step 4: Lint and commit**
   Run: `npm run lint -- --max-warnings=0` → exit 0. Commit `collect.ts` via `git-smart-commit`.
 
 ### Task 3: SKILL.md
@@ -136,7 +136,7 @@
 **Interfaces:**
 - Consumes: the CLI command and JSON shape from Task 2.
 
-- [ ] **Step 1: Write `SKILL.md`** (use superpowers:writing-skills). Frontmatter `name: quiz-study-report`, description that triggers on "study report", "explain my wrong answers", "quiz review" for this quiz-maker project. The body fixes:
+- [x] **Step 1: Write `SKILL.md`** (use superpowers:writing-skills). Frontmatter `name: quiz-study-report`, description that triggers on "study report", "explain my wrong answers", "quiz review" for this quiz-maker project. The body fixes:
   - **Input:** ask for the topic (or take it from a pasted key name `quiz-maker:sequential:<id>` / `quiz-maker:sequential-flags:<id>`), the progress value, optionally the flags value. Short DevTools hint (Application → Local Storage → copy value).
   - **Run:** write each paste to a temp file in the session scratchpad (never the repo), run the Task 2 command. On exit 1 show the message and stop. Show `warnings` before anything else. Empty `items` → say there is nothing to review and stop.
   - **Search:** per item, concept-only queries (service names / terms only; never question, option or scenario wording), official sources first (AWS docs for AWS topics, iSAQB curriculum/glossary for CPSA-F, Anthropic docs for CCAR-P).
@@ -145,7 +145,7 @@
   - **Batches:** more than 10 items → show 10, ask before the next 10.
   - **Privacy:** don't write the report or pasted data to any file in the repo.
 
-- [ ] **Step 2: Dry run the skill** on the Task 2 smoke data (`aws-basics`): follow `SKILL.md` end to end in a fresh subagent. Check: warnings shown first, three entries in order 1 → 4 → 2 (wrong before flagged), entry 2 has no "why wrong", ordering entry shows the wrong step, every search query used contains no question wording.
+- [x] **Step 2: Dry run the skill** on the Task 2 smoke data (`aws-basics`): follow `SKILL.md` end to end in a fresh subagent. Check: warnings shown first, three entries in order 1 → 4 → 2 (wrong before flagged), entry 2 has no "why wrong", ordering entry shows the wrong step, every search query used contains no question wording.
 
-- [ ] **Step 3: Lint and commit**
+- [x] **Step 3: Lint and commit**
   Run: `npm run lint -- --max-warnings=0` → exit 0. Commit `SKILL.md` via `git-smart-commit`.
