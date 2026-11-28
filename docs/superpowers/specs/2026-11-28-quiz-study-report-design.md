@@ -170,3 +170,5 @@ committed, and nothing beyond concept-only queries leaves the machine.
 - Exact Markdown formatting of entries, within the structure above.
 - Whether to batch explanations for many entries (e.g. subagents per batch), as long as the
   concept-only query rule holds.
+
+Status: done

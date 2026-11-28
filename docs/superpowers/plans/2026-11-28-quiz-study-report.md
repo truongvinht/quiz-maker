@@ -149,3 +149,5 @@
 
 - [x] **Step 3: Lint and commit**
   Run: `npm run lint -- --max-warnings=0` → exit 0. Commit `SKILL.md` via `git-smart-commit`.
+
+Status: done
