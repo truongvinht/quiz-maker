@@ -88,6 +88,6 @@
 
 - [x] **Step 5: Reset** — use the confirm text from Global Constraints; on OK also call `resetFlags(selectedTopic.id)` and `setFlaggedIds(new Set())`.
 
-- [ ] **Step 6: Verify** — `npm test`, `npm run build` and `npm run lint -- --max-warnings=0` all clean. Then in `npm run dev`: flag answered (green/red) and unanswered squares in Sequential, reload → flags still there; F toggles; Reset clears answers and flags; switch to another topic → no flags; Exam on same topic starts unflagged; Training shows no Flag button and F does nothing.
+- [x] **Step 6: Verify** — `npm test`, `npm run build` and `npm run lint -- --max-warnings=0` all clean. Then in `npm run dev`: flag answered (green/red) and unanswered squares in Sequential, reload → flags still there; F toggles; Reset clears answers and flags; switch to another topic → no flags; Exam on same topic starts unflagged; Training shows no Flag button and F does nothing.
 
 - [x] **Step 7: Commit** via `git-smart-commit` (e.g. `feat: Add persistent flags to sequential mode`).
