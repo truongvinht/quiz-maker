@@ -9,5 +9,6 @@ export function downloadTextFile(fileName: string, text: string, mimeType = 'app
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  // Revoke after a delay: revoking immediately can abort the download in Safari.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
