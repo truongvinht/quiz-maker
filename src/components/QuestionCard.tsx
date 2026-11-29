@@ -198,7 +198,7 @@ export default function QuestionCard({
 
   return (
     <Card className="max-w-4xl mx-auto">
-      <CardHeader className="space-y-6">
+      <CardHeader className="space-y-3 p-4 pb-3 sm:p-6 sm:pb-4">
         {/* Progress bar */}
         {!submitted && !isOrderingQuestion && !isMatchingQuestion && selectedOptions.length > 0 && (
           <div className="space-y-2">
@@ -233,12 +233,12 @@ export default function QuestionCard({
         )}
 
         {/* Question text */}
-        <h2 className="text-lg md:text-xl font-bold text-foreground leading-relaxed">
+        <h2 className="text-lg md:text-xl font-bold text-foreground leading-snug">
           {question.text}
         </h2>
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-3 p-4 pt-0 sm:p-6 sm:pt-0">
         {/* Conditional rendering based on question type */}
         {isOrderingQuestion && question.steps ? (
           <>
@@ -319,7 +319,7 @@ export default function QuestionCard({
         ) : (
           <>
             {/* Standard Multiple Choice Question */}
-            <div className="space-y-3">
+            <div className="space-y-2">
               {question.options?.map((option) => {
                 const isSelected = selectedOptions.includes(option.id);
                 const isCorrectOption = question.correctAnswers?.includes(option.id) || false;

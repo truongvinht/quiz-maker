@@ -87,7 +87,7 @@ export default function OrderingQuestion({
       )}
 
       {/* Steps */}
-      <div className="space-y-4">
+      <div className="space-y-2">
         {steps.map((step) => {
           const selected = selectedAnswers.get(step.stepNumber) || '';
           const correctness = isStepCorrect(step.stepNumber);
@@ -103,7 +103,7 @@ export default function OrderingQuestion({
                   : 'border-border'
               }`}
             >
-              <CardContent className="p-4">
+              <CardContent className="px-3 py-2.5 sm:px-4">
                 <div className="flex items-center gap-4">
                   <Badge
                     variant={correctness === true ? 'default' : correctness === false ? 'destructive' : 'secondary'}
@@ -116,7 +116,7 @@ export default function OrderingQuestion({
                     value={selected}
                     onChange={(e) => handleStepChange(step.stepNumber, e.target.value)}
                     disabled={submitted || disabled}
-                    className={`flex-1 p-2 border rounded-md bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all ${
+                    className={`flex-1 min-w-0 px-2 py-1.5 border rounded-md bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all ${
                       submitted
                         ? correctness === true
                           ? 'border-correct bg-correct-light'

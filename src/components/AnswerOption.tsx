@@ -23,7 +23,7 @@ export default function AnswerOption({
   onToggleStrike,
 }: AnswerOptionProps) {
   const getClassName = () => {
-    let className = 'flex items-start p-5 my-3 border-2 rounded-xl transition-all duration-300 ease-in-out';
+    let className = 'flex items-start px-4 py-3 sm:px-5 border-2 rounded-xl transition-all duration-300 ease-in-out';
 
     // Base state with shadow
     className += ' border-border bg-card shadow-sm';
@@ -79,12 +79,12 @@ export default function AnswerOption({
         disabled={disabled}
         readOnly
         tabIndex={-1}
-        className="mr-4 mt-1 w-5 h-5 flex-shrink-0 cursor-pointer disabled:cursor-not-allowed accent-selected"
+        className="mr-3 sm:mr-4 mt-0.5 w-5 h-5 flex-shrink-0 cursor-pointer disabled:cursor-not-allowed accent-selected"
         aria-hidden="true"
       />
       <label className="flex items-start cursor-pointer w-full pointer-events-none">
         <span
-          className={`text-foreground leading-relaxed flex-1 text-base${showStruck ? ' line-through opacity-50' : ''}`}
+          className={`text-foreground leading-normal flex-1 text-base${showStruck ? ' line-through opacity-50' : ''}`}
         >
           {option.text}
         </span>
