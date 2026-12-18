@@ -22,7 +22,9 @@ interface QuestionNavigatorProps {
   onToggleMinimized?: () => void;
 }
 
-const BOTTOM_MARGIN_PX = 16; // gap kept below the card (the sticky top offset is lg:top-16 in App.tsx)
+// Gap kept below the card. Must equal <main>'s bottom padding (py-6 in App.tsx): a smaller gap
+// makes the page overflow, and each scroll then grows the card and leaves more to scroll.
+const BOTTOM_MARGIN_PX = 24;
 const MIN_CARD_HEIGHT_PX = 240; // keep header, a few rows and the buttons usable in tiny windows
 
 const STATUS_CLASSES: Record<SquareTone, string> = {
