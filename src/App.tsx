@@ -536,7 +536,7 @@ function App() {
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-background to-muted">
       {/* Question screen: "Question x of y" on the left, title in the middle, Previous/Next on
           the right. On phones the buttons show only their arrows so all three fit in one row. */}
-      <header className="bg-header py-2 pl-16 pr-3 sm:pr-6 shadow-xl grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+      <header className="sticky top-0 z-40 bg-header py-2 pl-16 pr-3 sm:pr-6 shadow-xl grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
         <p className="m-0 justify-self-start text-sm sm:text-lg font-bold text-header-foreground">
           Question{' '}
           <span className="whitespace-nowrap">
@@ -620,7 +620,7 @@ function App() {
         />
         </div>
         {isSequential && (
-          <aside className="lg:sticky lg:top-16 lg:w-64 lg:shrink-0 lg:self-start">
+          <aside className="lg:sticky lg:top-[5.5rem] lg:w-64 lg:shrink-0 lg:self-start">
             <QuestionNavigator
               questions={questions}
               currentIndex={currentQuestionIndex}
@@ -671,7 +671,7 @@ function App() {
         )}
         {isExam && (
           <aside
-            className={`lg:sticky lg:top-16 lg:shrink-0 lg:self-start ${navigatorMinimized ? 'lg:w-auto' : 'lg:w-64'}`}
+            className={`lg:sticky lg:top-28 lg:shrink-0 lg:self-start ${navigatorMinimized ? 'lg:w-auto' : 'lg:w-64'}`}
           >
             <QuestionNavigator
               questions={questions}
